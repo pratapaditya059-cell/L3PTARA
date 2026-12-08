@@ -1,320 +1,153 @@
 <div align="center">
 
-# ⚡ L3PTARA
+# L3PTARA
 
-### An RPG-Inspired Journey Through Data Structures & Algorithms
+**Explore DSA beyond the list.**
 
-Explore floating realms, complete quests, gain XP, unlock titles, and master DSA one problem at a time.
+Four floating islands · 48 core quests · 32 optional challenges
 
-[Live Demo](https://l3-ptara.vercel.app/)
+[**Play in your browser**](https://l3-ptara.vercel.app/) &nbsp; · &nbsp; [Screenshots](#screenshots) &nbsp; · &nbsp; [How Sage works](#how-sage-works) &nbsp; · &nbsp; [Run locally](#run-locally)
 
 </div>
 
----
+[![The interactive realm map with four floating islands under a starry sky](Screenshots/home.png)](https://l3-ptara.vercel.app/)
 
-## 🌌 What is L3PTARA?
+L3PTARA turns data structures and algorithms practice into a 3D exploration game. Pick an island, try a puzzle, then tackle a LeetCode problem. When you come back, your Explorer Journal shows what you’ve solved and where to go next.
 
-L3PTARA transforms learning DSA into an adventure.
+**First visit?** Choose **Explore as guest** and hover over an island to reveal its name. Select **Arrays** and start with **Two Sum**. Prefer a simpler layout? Open **List view**.
 
-Instead of solving random problems from endless sheets, you'll travel across beautifully designed floating realms, each representing a fundamental topic of Data Structures & Algorithms.
+## The four realms
 
-Complete curated learning paths, earn XP, level up, unlock new titles, and progress through your journey as a DSA explorer.
+Each island has 12 core quests and 8 optional challenges. The last core quest is the boss. Complete the core path to earn a crest, then collect all four crests to unlock the mixed challenge.
 
-> **"Not another problem sheet. An adventure through DSA."**
+| Realm | Skills to practice | Boss quest |
+| :--- | :--- | :--- |
+| Arrays | Hash maps, sliding windows, prefix sums | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) |
+| Trees | Recursion, traversal, binary search trees | [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) |
+| Graphs | BFS, DFS, connectivity, shortest paths | [Network Delay Time](https://leetcode.com/problems/network-delay-time/) |
+| Dynamic Programming | State design, transitions, subset sums | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) |
 
----
+## Practice workflow
 
-## ✨ Features
-
-### 🏝 Floating Realms
-
-Explore topic-based floating islands including:
-
-- Arrays Realm
-- Trees Realm
-- Dynamic Programming Realm
-- More coming soon...
-
-Each realm contains:
-- Curated learning paths
-- Recommended problems
-- Topic descriptions
-- Progress tracking
-
----
-
-### 📖 Learning Paths
-
-Every realm follows a stage-based progression system.
-
-```text
-Trees Realm
-
-↓
-
-Stage 1
-- Maximum Depth of Binary Tree
-- Same Tree
-- Invert Binary Tree
-
-↓
-
-Stage 2
-- Balanced Binary Tree
-- Diameter of Binary Tree
-
-↓
-
-Stage 3
-- Binary Tree Level Order Traversal
+```mermaid
+flowchart TD
+    A[Enter the realms] --> B[Choose a realm on the map or in List view]
+    B --> C[Pick a quest]
+    C --> D{Need a hand?}
+    D -->|Yes| E[Ask Sage for a hint or explanation]
+    E --> F[Solve the problem on LeetCode]
+    D -->|Ready| F
+    F --> G[Return and mark the quest solved]
+    G --> H[Earn XP and update the Explorer Journal]
+    H --> I{All four crests earned?}
+    I -->|Keep exploring| B
+    I -->|Yes| J[Unlock the mixed challenge]
 ```
 
-Solve problems progressively instead of randomly jumping between difficulties.
+LeetCode runs your code. You record completion in L3PTARA with **I’ve solved it**. Easy quests award **25 XP**, Medium **50 XP**, and Hard **100 XP**. Every 100 XP raises your level.
 
----
+## Screenshots
 
-### 🎯 Today's Quest System
+### Enter the realms
 
-Each realm recommends a problem as your next quest.
+![Opening screen with the blurred island backdrop and Enter the Realms button](Screenshots/intro.png)
 
-```text
-Today's Quest
+### Choose your next quest
 
-↓
+![Realm panel showing the practice path and quest controls](Screenshots/quests.png)
 
-Partition Equal Subset Sum
+### Ask Sage
 
-Reward:
-+50 XP
+![Sage showing a study guide for breadth-first search and related practice cards](Screenshots/sage.png)
+
+### Explorer Journal
+
+![Personal profile with an avatar, XP, achievements and progress across the four realms](Screenshots/journal.png)
+
+Choose an avatar or upload a profile picture. Guest progress stays in the current browser. Sign in to sync your journal through MongoDB.
+
+## How Sage works
+
+Try asking **“What makes BFS useful for shortest paths?”** or **“Give me another hash map problem.”** Sage can explain a concept, offer a hint for the current quest, or recommend problems you haven’t solved.
+
+Sage uses **retrieval-augmented generation (RAG)**. The [retriever](backend/retrieve.mjs) scores entries from the [quest catalog](backend/quests.json) using the question, topic, difficulty, and active realm. Recommendations exclude completed quests. A hint request focuses on the selected problem.
+
+```mermaid
+flowchart TD
+    A[Question and quest context] --> B[Match lessons and rank relevant quests]
+    C[(Quest catalog)] --> B
+    B --> D{Signed in with AI configured?}
+    D -->|Yes| E[Express sends retrieved context to Gemini or Ollama]
+    D -->|No| F[Built-in study guide]
+    E -->|Response| G[Personalized explanation]
+    E -->|Provider unavailable| F
+    F --> H[Show guidance and quest cards]
+    G --> H
 ```
 
-Making consistent progress more rewarding and enjoyable.
+The [Sage API](backend/routes/sage.js) keeps provider credentials on the server. When Gemini is enabled, submitted questions and code shared for feedback can be sent to Google.
 
----
+## Run locally
 
-### ⚔ RPG Inspired Progression System
+Use **Node.js 22.12+ or 24** and npm. These commands work in PowerShell.
 
-Earn XP whenever you solve problems.
+### 1. Start the frontend
 
-```text
-Easy
-+25 XP
-
-Medium
-+50 XP
-
-Hard
-+100 XP
-```
-
-Unlock new levels as you progress.
-
-```text
-LEVEL 1
-↓
-
-LEVEL 5
-↓
-
-LEVEL 10
-↓
-
-LEVEL 20
-```
-
----
-
-### 👑 Title System
-
-Unlock titles as your journey progresses.
-
-```text
-DSA NOVICE
-
-↓
-
-PROBLEM EXPLORER
-
-↓
-
-REALM EXPLORER
-
-↓
-
-TREE SAGE
-
-↓
-
-DSA CONQUEROR
-```
-
-Titles are based on your overall progress across all realms.
-
----
-
-### 📈 Progress Tracking
-
-Track:
-
-- Problems solved
-- Total XP
-- Current Level
-- Current Title
-- Next Title Progress
-- Realm Completion Percentage
-
-```text
-LEVEL : 5
-
-REALM EXPLORER
-
-XP : 450
-
-Next Title :
-TREE SAGE
-
-50 XP Remaining
-
--------------------
-
-8/10 Completed
-
-Progress : 80%
-```
-
-All progress is automatically saved locally.
-
----
-
-### 🎉 Quest Completion Popup System
-
-Completing a problem rewards you instantly.
-
-```text
-QUEST COMPLETED!!
-
-+50 XP
-
------------------
-
-LEVEL UP!!
-
-LEVEL 6
-
------------------
-
-NEW TITLE UNLOCKED!!
-
-TREE SAGE
-
------------------
-
-TOTAL XP : 500
-
------------------
-
-Continue Journey →
-```
-
-Making progression feel meaningful and rewarding.
-
----
-
-## 🛠 Built With
-
-- React
-- JavaScript
-- Three.js
-- React Three Fiber
-- HTML/CSS
-- Local Storage API
-- Vite
-
----
-
-## 🚀 Installation
-
-Clone the repository
-
-```bash
-git clone https://github.com/your-username/L3PTARA.git
-```
-
-Move into the project
-
-```bash
+```powershell
+git clone https://github.com/pratapaditya059-cell/L3PTARA.git
 cd L3PTARA
-```
-
-Install dependencies
-
-```bash
-npm install
-```
-
-Run the development server
-
-```bash
+npm ci
 npm run dev
 ```
 
----
+Open the URL printed by Vite and select **Explore as guest**. You can explore the map, practice puzzles, and use the study guide without setting up a database.
 
-## 🎮 Current Realms
+### 2. Enable accounts and cloud sync
 
-| Realm | Status |
-|------|--------|
-| Arrays | Complete |
-| Trees | Complete |
-| Graphs | Complete |
-| Dynamic Programming | Complete |
-| More Coming Soon | In Progress |
+In a second terminal, open the project root and run the following commands.
 
----
+```powershell
+cd backend
+npm ci
+```
 
-## 🔮 Future Plans
+Create `backend/.env` with your own values. Keep this file out of Git.
 
-### Phase 1
+```dotenv
+MONGO_URI=<your MongoDB connection string>
+JWT_SECRET=<a long random signing secret>
+PORT=5000
+```
 
-- [x] Floating Realms
-- [x] Learning Paths
-- [x] Today's Quest System
-- [x] XP System
-- [x] Levels
-- [x] Titles
-- [x] Progress Tracking
-- [x] Custom Reward Popup System
+For generated responses, add either `GEMINI_API_KEY` or `OLLAMA_MODEL` to the same file. Ollama requires a running local server with the selected model installed. Gemini takes priority when both are configured.
 
-### Phase 2
+```powershell
+npm start
+```
 
-- [ ] Achievement System
-- [ ] Daily Quests
-- [ ] Weekly Quests
-- [ ] Improved Popup Animations
-- [ ] Additional Realms
+Once MongoDB connects, check [the local health endpoint](http://localhost:5000/api/health).
 
-### Phase 3
+### 3. Connect the frontend to the local API
 
-- [ ] AI Sage Recommendations
-- [ ] Personalized Learning Paths
-- [ ] Contest Mode
-- [ ] Interview Preparation Mode
+Stop Vite with Ctrl+C in the first terminal, then restart it with the local backend origin.
 
-### Phase 4
+```powershell
+$env:VITE_API_URL="http://localhost:5000"
+npm run dev
+```
 
-- [ ] Authentication
-- [ ] Cloud Sync
-- [ ] Backend Support
-- [ ] Cross Device Progress Tracking
+Without this override, the frontend defaults to the hosted Render API. The client adds `/api` to requests automatically.
 
----
+## Architecture and deployment
 
-<div align="center">
+| Layer | Technology | Deployment |
+| :--- | :--- | :--- |
+| Interface | React, Vite, CSS | Vercel · build with `npm run build`, publish `dist` |
+| 3D map | Three.js, React Three Fiber, Drei | [World and scenery](src/world/) bundled with the frontend |
+| API | Node.js, Express, JWT | Render · root `backend`, install with `npm ci`, start with `npm start` |
+| Accounts and progress | MongoDB, Mongoose | Connected through the backend |
+| Sage | Catalog retrieval, Gemini or Ollama | [Server-side routes](backend/routes/sage.js) |
 
-### Begin Your DSA Adventure ⚔
+Set `VITE_API_URL` to the public backend origin in Vercel before building. Keep the database URI, JWT secret, and Gemini key exclusively in the backend environment.
 
-> *"Every master was once a beginner. Every conqueror was once an explorer."*
-
-**L3PTARA**
-
-</div>
+[**Explore L3PTARA**](https://l3-ptara.vercel.app/) · [Back to top](#l3ptara)
