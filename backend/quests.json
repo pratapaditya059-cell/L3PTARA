@@ -1,0 +1,1189 @@
+{
+  "arrays": [
+    {
+      "id": 1,
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "concepts": [
+        "Array",
+        "Hash Map"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/two-sum/",
+      "why": "Introduces efficient lookups using a hash map instead of brute force.",
+      "hints": [
+        "Introduces efficient lookups using a hash map instead of brute force.",
+        "Before storing the current number, look up target minus that number. What should the map store to return indices?"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Contains Duplicate",
+      "difficulty": "Easy",
+      "concepts": [
+        "Hash Set",
+        "Array"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/contains-duplicate/",
+      "why": "Introduces hash sets for constant-time duplicate detection.",
+      "hints": [
+        "Introduces hash sets for constant-time duplicate detection.",
+        "Try inserting each number into a set. What does it mean if insertion fails because the number is already there?"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Best Time to Buy and Sell Stock",
+      "difficulty": "Easy",
+      "concepts": [
+        "Greedy",
+        "Array"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "why": "Learn how to maintain running minimums while traversing an array.",
+      "hints": [
+        "Learn how to maintain running minimums while traversing an array.",
+        "At each selling day, compare today’s price with the cheapest earlier price. What happens when prices only fall?"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Move Zeroes",
+      "concepts": [
+        "Two pointers"
+      ],
+      "leetcode": "https://leetcode.com/problems/move-zeroes/",
+      "difficulty": "Easy",
+      "hints": [
+        "Where should the next nonzero element go?",
+        "Write nonzero values in order, then fill the remaining suffix with zeros."
+      ],
+      "stage": 1
+    },
+    {
+      "id": 11,
+      "title": "Squares of a Sorted Array",
+      "concepts": [
+        "Two pointers"
+      ],
+      "leetcode": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+      "difficulty": "Easy",
+      "hints": [
+        "Where can the largest square occur?",
+        "Compare both ends and write the larger square from right to left."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 10,
+      "title": "Binary Search",
+      "concepts": [
+        "Binary search"
+      ],
+      "leetcode": "https://leetcode.com/problems/binary-search/",
+      "difficulty": "Easy",
+      "hints": [
+        "Which half can you discard after comparing the midpoint?",
+        "Keep an inclusive interval and move past the midpoint on each mismatch."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 12,
+      "title": "Maximum Average Subarray I",
+      "concepts": [
+        "Sliding window"
+      ],
+      "leetcode": "https://leetcode.com/problems/maximum-average-subarray-i/",
+      "difficulty": "Easy",
+      "hints": [
+        "How much changes when a fixed window advances?",
+        "Maintain the window sum by subtracting the outgoing value and adding the incoming value."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 13,
+      "title": "Range Sum Query - Immutable",
+      "concepts": [
+        "Prefix sums"
+      ],
+      "leetcode": "https://leetcode.com/problems/range-sum-query-immutable/",
+      "difficulty": "Easy",
+      "hints": [
+        "Can preprocessing make every range query constant time?",
+        "Store a leading zero, then subtract prefix[left] from prefix[right+1]."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 4,
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "concepts": [
+        "Prefix Product",
+        "Array"
+      ],
+      "stage": 3,
+      "leetcode": "https://leetcode.com/problems/product-of-array-except-self/",
+      "why": "Learn prefix and suffix computations without using division.",
+      "hints": [
+        "Learn prefix and suffix computations without using division.",
+        "For each position, multiply the product strictly to its left by the product strictly to its right. Try a case with two zeros."
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "concepts": [
+        "Kadane's Algorithm",
+        "DP"
+      ],
+      "stage": 3,
+      "leetcode": "https://leetcode.com/problems/maximum-subarray/",
+      "why": "Introduces one of the most important greedy/DP algorithms.",
+      "hints": [
+        "Introduces one of the most important greedy/DP algorithms.",
+        "For each number, decide whether extending the previous subarray beats starting fresh. Test an all-negative input."
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "concepts": [
+        "Sorting",
+        "Intervals"
+      ],
+      "stage": 3,
+      "leetcode": "https://leetcode.com/problems/merge-intervals/",
+      "why": "Learn interval processing after sorting by starting points.",
+      "hints": [
+        "Learn interval processing after sorting by starting points.",
+        "Sort by start time. Compare the next start with the end of the last interval you kept."
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Subarray Sum Equals K",
+      "concepts": [
+        "Prefix sums"
+      ],
+      "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "difficulty": "Medium",
+      "hints": [
+        "Which earlier running sum gives a total of k?",
+        "Count earlier sums equal to current minus k before recording the current sum. Seed zero once."
+      ],
+      "stage": 4
+    },
+    {
+      "id": 7,
+      "title": "Rotate Array",
+      "difficulty": "Medium",
+      "concepts": [
+        "Array",
+        "Reversal"
+      ],
+      "stage": 5,
+      "leetcode": "https://leetcode.com/problems/rotate-array/",
+      "why": "Understand in-place array manipulation using reversals.",
+      "hints": [
+        "Understand in-place array manipulation using reversals.",
+        "Reduce k modulo the length. Reverse the whole array, then reverse the first k elements and the remaining suffix separately."
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Maximum Circular Subarray",
+      "difficulty": "Medium",
+      "concepts": [
+        "Kadane's Algorithm",
+        "Circular Array"
+      ],
+      "stage": 5,
+      "leetcode": "https://leetcode.com/problems/maximum-sum-circular-subarray/",
+      "why": "Extends Kadane's algorithm to handle circular arrays.",
+      "hints": [
+        "Extends Kadane's algorithm to handle circular arrays.",
+        "A wrapping subarray excludes a contiguous middle part. Compare the ordinary maximum with total minus the minimum, watching for an empty result."
+      ]
+    },
+    {
+      "id": 14,
+      "title": "3Sum",
+      "concepts": [
+        "Two pointers"
+      ],
+      "leetcode": "https://leetcode.com/problems/3sum/",
+      "difficulty": "Medium",
+      "hints": [
+        "How could fixing one value reduce the problem?",
+        "Sort, scan inward for each fixed value and skip repeated values."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 15,
+      "title": "Container With Most Water",
+      "concepts": [
+        "Two pointers"
+      ],
+      "leetcode": "https://leetcode.com/problems/container-with-most-water/",
+      "difficulty": "Medium",
+      "hints": [
+        "Which endpoint limits the water level?",
+        "Discard the shorter line because reducing width cannot improve it with the same height limit."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 17,
+      "title": "Find Minimum in Rotated Sorted Array",
+      "concepts": [
+        "Binary search"
+      ],
+      "leetcode": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+      "difficulty": "Medium",
+      "hints": [
+        "Which side contains the rotation point?",
+        "Compare the midpoint with the right endpoint and retain the midpoint if it might be minimal."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 18,
+      "title": "Search in Rotated Sorted Array",
+      "concepts": [
+        "Binary search"
+      ],
+      "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "difficulty": "Medium",
+      "hints": [
+        "One half is always sorted. Which one?",
+        "Check whether the target lies within the sorted half before discarding a side."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 19,
+      "title": "Longest Consecutive Sequence",
+      "concepts": [
+        "Hash set"
+      ],
+      "leetcode": "https://leetcode.com/problems/longest-consecutive-sequence/",
+      "difficulty": "Medium",
+      "hints": [
+        "What distinguishes the first value in a run?",
+        "Start counting only when the predecessor is absent from the set."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 20,
+      "title": "Trapping Rain Water",
+      "concepts": [
+        "Two pointers"
+      ],
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/",
+      "difficulty": "Hard",
+      "hints": [
+        "Which two boundaries determine trapped water?",
+        "Track running maxima from both ends and settle the side with the smaller maximum."
+      ],
+      "stage": 5
+    }
+  ],
+  "trees": [
+    {
+      "id": 1,
+      "title": "Maximum Depth of Binary Tree",
+      "difficulty": "Easy",
+      "concepts": [
+        "Recursion",
+        "DFS"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+      "why": "Introduces recursive tree traversal and serves as a foundation for most tree problems.",
+      "hints": [
+        "Introduces recursive tree traversal and serves as a foundation for most tree problems.",
+        "An empty subtree has depth zero. For a nonempty node, which child determines the longest path?"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Same Tree",
+      "difficulty": "Easy",
+      "concepts": [
+        "Recursion",
+        "DFS"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/same-tree/",
+      "why": "Strengthens recursive comparison between two trees.",
+      "hints": [
+        "Strengthens recursive comparison between two trees.",
+        "Handle both-null and one-null cases before comparing values. Then pair corresponding children."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Invert Binary Tree",
+      "difficulty": "Easy",
+      "concepts": [
+        "Recursion",
+        "DFS"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/invert-binary-tree/",
+      "why": "A simple recursive transformation problem that builds confidence.",
+      "hints": [
+        "A simple recursive transformation problem that builds confidence.",
+        "Swap the two children of each visited node. What should a call on a missing child return?"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Binary Tree Preorder Traversal",
+      "concepts": [
+        "DFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+      "difficulty": "Easy",
+      "hints": [
+        "When should the root be visited?",
+        "Process the root first. Push right before left on a stack."
+      ],
+      "stage": 1
+    },
+    {
+      "id": 8,
+      "title": "Binary Tree Inorder Traversal",
+      "concepts": [
+        "DFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+      "difficulty": "Easy",
+      "hints": [
+        "When does a node come after its left subtree?",
+        "Push the left spine, visit the popped node and continue from its right child."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 9,
+      "title": "Symmetric Tree",
+      "concepts": [
+        "Recursion"
+      ],
+      "leetcode": "https://leetcode.com/problems/symmetric-tree/",
+      "difficulty": "Easy",
+      "hints": [
+        "Which children should mirror one another?",
+        "Pair the outer children and the inner children recursively, including missing nodes."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 10,
+      "title": "Path Sum",
+      "concepts": [
+        "DFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/path-sum/",
+      "difficulty": "Easy",
+      "hints": [
+        "Where is a root-to-leaf path allowed to end?",
+        "Subtract each node value from the target and test only at leaves."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 6,
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "concepts": [
+        "BFS",
+        "Queue"
+      ],
+      "stage": 2,
+      "leetcode": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+      "why": "Introduces breadth-first traversal using queues.",
+      "hints": [
+        "Introduces breadth-first traversal using queues.",
+        "Capture the queue size before processing a level. Newly enqueued children belong to the next batch."
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Search in a Binary Search Tree",
+      "concepts": [
+        "BST"
+      ],
+      "leetcode": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+      "difficulty": "Easy",
+      "hints": [
+        "Can the current value eliminate an entire subtree?",
+        "Move left for a smaller target and right for a larger one."
+      ],
+      "stage": 3
+    },
+    {
+      "id": 4,
+      "title": "Balanced Binary Tree",
+      "difficulty": "Easy",
+      "concepts": [
+        "DFS",
+        "Height"
+      ],
+      "stage": 3,
+      "leetcode": "https://leetcode.com/problems/balanced-binary-tree/",
+      "why": "Introduces returning information from subtrees.",
+      "hints": [
+        "Introduces returning information from subtrees.",
+        "Have each subtree return its height or a special value for imbalance. Pass that value up immediately."
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Validate Binary Search Tree",
+      "concepts": [
+        "BST"
+      ],
+      "leetcode": "https://leetcode.com/problems/validate-binary-search-tree/",
+      "difficulty": "Medium",
+      "hints": [
+        "Can a node violate an ancestor’s ordering?",
+        "Pass strict upper and lower bounds down the tree, avoiding integer sentinels."
+      ],
+      "stage": 3
+    },
+    {
+      "id": 5,
+      "title": "Diameter of Binary Tree",
+      "difficulty": "Easy",
+      "concepts": [
+        "DFS",
+        "Tree DP"
+      ],
+      "stage": 4,
+      "leetcode": "https://leetcode.com/problems/diameter-of-binary-tree/",
+      "why": "Builds on height calculation and introduces combining subtree results.",
+      "hints": [
+        "Builds on height calculation and introduces combining subtree results.",
+        "At each node, the two child heights add up to a candidate diameter. Return only one branch height to the parent."
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Minimum Depth of Binary Tree",
+      "concepts": [
+        "BFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/minimum-depth-of-binary-tree/",
+      "difficulty": "Easy",
+      "hints": [
+        "What does the first leaf in a level scan tell you?",
+        "Stop at the first node with neither child. A missing child alone is not a leaf."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 14,
+      "title": "Lowest Common Ancestor of a Binary Search Tree",
+      "concepts": [
+        "BST"
+      ],
+      "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+      "difficulty": "Medium",
+      "hints": [
+        "When do the search paths split?",
+        "Descend while both targets are on one side. The first split or match is the answer."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 15,
+      "title": "Binary Tree Right Side View",
+      "concepts": [
+        "BFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/binary-tree-right-side-view/",
+      "difficulty": "Medium",
+      "hints": [
+        "Which node is visible at each depth?",
+        "Process a full level left to right and record its final node."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 16,
+      "title": "Kth Smallest Element in a BST",
+      "concepts": [
+        "Inorder"
+      ],
+      "leetcode": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+      "difficulty": "Medium",
+      "hints": [
+        "Which traversal produces increasing values?",
+        "Count visits during inorder traversal and stop at visit k."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 17,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "concepts": [
+        "Recursion"
+      ],
+      "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "difficulty": "Medium",
+      "hints": [
+        "What should a subtree report when it contains one target?",
+        "Return matches upward. If both children report matches, use their parent."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 18,
+      "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+      "concepts": [
+        "Recursion"
+      ],
+      "leetcode": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+      "difficulty": "Medium",
+      "hints": [
+        "Which traversal tells you the next root?",
+        "Index inorder positions and consume preorder roots while splitting inorder ranges."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 19,
+      "title": "Binary Tree Maximum Path Sum",
+      "concepts": [
+        "Tree DP"
+      ],
+      "leetcode": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+      "difficulty": "Hard",
+      "hints": [
+        "Can a path branch twice on its way to a parent?",
+        "Update a global best with both positive gains but return only one gain."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 20,
+      "title": "Serialize and Deserialize Binary Tree",
+      "concepts": [
+        "DFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+      "difficulty": "Hard",
+      "hints": [
+        "How can you preserve missing children?",
+        "Emit explicit null markers in preorder and consume them recursively."
+      ],
+      "stage": 5
+    }
+  ],
+  "graphs": [
+    {
+      "id": 1,
+      "title": "Find if Path Exists in Graph",
+      "difficulty": "Easy",
+      "concepts": [
+        "DFS",
+        "Graph Traversal"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/find-if-path-exists-in-graph/",
+      "why": "Introduces graph representation and basic DFS traversal.",
+      "hints": [
+        "Introduces graph representation and basic DFS traversal.",
+        "Build adjacency in both directions. Mark a vertex when you discover it, then check if you ever reach the destination."
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Flood Fill",
+      "concepts": [
+        "DFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/flood-fill/",
+      "difficulty": "Easy",
+      "hints": [
+        "Which pixels belong to the same component?",
+        "Remember the original color and stop early if it already equals the new color."
+      ],
+      "stage": 1
+    },
+    {
+      "id": 2,
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "concepts": [
+        "DFS",
+        "Grid Graph"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/number-of-islands/",
+      "why": "Learn how grids can be treated as graphs and traversed.",
+      "hints": [
+        "Learn how grids can be treated as graphs and traversed.",
+        "Start a traversal at each unvisited land cell and count those starts. Visit only horizontal and vertical neighbours."
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Max Area of Island",
+      "concepts": [
+        "DFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/max-area-of-island/",
+      "difficulty": "Medium",
+      "hints": [
+        "What should a traversal return for water?",
+        "Sum one per newly visited land cell and keep the largest component."
+      ],
+      "stage": 1
+    },
+    {
+      "id": 11,
+      "title": "Rotting Oranges",
+      "concepts": [
+        "Multi-source BFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/rotting-oranges/",
+      "difficulty": "Medium",
+      "hints": [
+        "Which cells start spreading at minute zero?",
+        "Queue every rotten orange together, then process one layer per minute."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 12,
+      "title": "01 Matrix",
+      "concepts": [
+        "Multi-source BFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/01-matrix/",
+      "difficulty": "Medium",
+      "hints": [
+        "Could you start from every destination?",
+        "Initialize zeros at distance zero and expand outward once per cell."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 3,
+      "title": "Clone Graph",
+      "difficulty": "Medium",
+      "concepts": [
+        "DFS",
+        "HashMap"
+      ],
+      "stage": 2,
+      "leetcode": "https://leetcode.com/problems/clone-graph/",
+      "why": "Strengthens graph traversal while introducing visited-node mapping.",
+      "hints": [
+        "Strengthens graph traversal while introducing visited-node mapping.",
+        "Map each original node to its copy before visiting neighbours. How does that break a cycle?"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Is Graph Bipartite?",
+      "concepts": [
+        "Coloring"
+      ],
+      "leetcode": "https://leetcode.com/problems/is-graph-bipartite/",
+      "difficulty": "Medium",
+      "hints": [
+        "What colors should adjacent vertices have?",
+        "Start a two-color traversal in every component and reject equal-colored neighbours."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 4,
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "concepts": [
+        "Topological Sort",
+        "Cycle Detection"
+      ],
+      "stage": 3,
+      "leetcode": "https://leetcode.com/problems/course-schedule/",
+      "why": "Introduces directed graphs, dependencies, and cycle detection.",
+      "hints": [
+        "Introduces directed graphs, dependencies, and cycle detection.",
+        "Repeatedly take courses with no remaining prerequisites. A cycle leaves some courses permanently blocked."
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Course Schedule II",
+      "difficulty": "Medium",
+      "concepts": [
+        "Topological Sort"
+      ],
+      "stage": 3,
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/",
+      "why": "Builds on topological sorting by constructing a valid ordering.",
+      "hints": [
+        "Builds on topological sorting by constructing a valid ordering.",
+        "Record courses in the order they leave the zero-indegree queue. Verify that every course appears."
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Redundant Connection",
+      "difficulty": "Medium",
+      "concepts": [
+        "Union Find",
+        "Disjoint Set Union"
+      ],
+      "stage": 3,
+      "leetcode": "https://leetcode.com/problems/redundant-connection/",
+      "why": "Learn the Union-Find data structure for detecting cycles efficiently.",
+      "hints": [
+        "Learn the Union-Find data structure for detecting cycles efficiently.",
+        "Before joining two endpoints, ask whether they already belong to the same connected component."
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Network Delay Time",
+      "difficulty": "Medium",
+      "concepts": [
+        "Dijkstra",
+        "Priority Queue"
+      ],
+      "stage": 4,
+      "leetcode": "https://leetcode.com/problems/network-delay-time/",
+      "why": "Introduces shortest path algorithms using Dijkstra's Algorithm.",
+      "hints": [
+        "Introduces shortest path algorithms using Dijkstra's Algorithm.",
+        "Keep the best known arrival time for each node and expand the earliest one first. Check for unreachable nodes before returning the latest arrival."
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Reconstruct Itinerary",
+      "difficulty": "Hard",
+      "concepts": [
+        "Eulerian Path",
+        "DFS"
+      ],
+      "stage": 5,
+      "leetcode": "https://leetcode.com/problems/reconstruct-itinerary/",
+      "why": "Introduces advanced graph traversal using Hierholzer's Algorithm.",
+      "hints": [
+        "Introduces advanced graph traversal using Hierholzer's Algorithm.",
+        "Keep outgoing tickets in lexical order and add airports to the route when you run out of outgoing tickets. Reverse that route."
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Keys and Rooms",
+      "concepts": [
+        "Reachability"
+      ],
+      "leetcode": "https://leetcode.com/problems/keys-and-rooms/",
+      "difficulty": "Medium",
+      "hints": [
+        "What does each key represent?",
+        "Start in room zero, follow keys once per room and count reached rooms."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 15,
+      "title": "Pacific Atlantic Water Flow",
+      "concepts": [
+        "Reverse DFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+      "difficulty": "Medium",
+      "hints": [
+        "Can you trace water backwards from each coast?",
+        "Walk uphill or level from each ocean and intersect the two reached sets."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 16,
+      "title": "Accounts Merge",
+      "concepts": [
+        "Union-find"
+      ],
+      "leetcode": "https://leetcode.com/problems/accounts-merge/",
+      "difficulty": "Medium",
+      "hints": [
+        "What links accounts more reliably than a name?",
+        "Union emails within each account and sort each resulting component."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 17,
+      "title": "Min Cost to Connect All Points",
+      "concepts": [
+        "Minimum spanning tree"
+      ],
+      "leetcode": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+      "difficulty": "Medium",
+      "hints": [
+        "What is the cheapest way to add one more point?",
+        "Maintain the cheapest Manhattan connection to the current tree for each outside point."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 18,
+      "title": "Cheapest Flights Within K Stops",
+      "concepts": [
+        "Bounded shortest path"
+      ],
+      "leetcode": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+      "difficulty": "Medium",
+      "hints": [
+        "How many edges do k stops allow?",
+        "Relax edges for k+1 rounds, reading only distances from the previous round."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 19,
+      "title": "Word Ladder",
+      "concepts": [
+        "BFS"
+      ],
+      "leetcode": "https://leetcode.com/problems/word-ladder/",
+      "difficulty": "Hard",
+      "hints": [
+        "What counts as one edge between words?",
+        "Generate one-letter mutations and remove visited dictionary entries when queued."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 20,
+      "title": "Path With Minimum Effort",
+      "concepts": [
+        "Dijkstra"
+      ],
+      "leetcode": "https://leetcode.com/problems/path-with-minimum-effort/",
+      "difficulty": "Medium",
+      "hints": [
+        "How is a path scored when an edge is added?",
+        "Relax with the maximum of current effort and the new height difference."
+      ],
+      "stage": 5
+    }
+  ],
+  "dp": [
+    {
+      "id": 11,
+      "title": "Fibonacci Number",
+      "concepts": [
+        "Recurrence"
+      ],
+      "leetcode": "https://leetcode.com/problems/fibonacci-number/",
+      "difficulty": "Easy",
+      "hints": [
+        "Which two earlier values define each term?",
+        "Keep two rolling values and handle n below two directly."
+      ],
+      "stage": 1
+    },
+    {
+      "id": 1,
+      "title": "Climbing Stairs",
+      "difficulty": "Easy",
+      "concepts": [
+        "1D DP",
+        "Recurrence"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/climbing-stairs/",
+      "why": "The perfect introduction to dynamic programming using a simple recurrence.",
+      "hints": [
+        "The perfect introduction to dynamic programming using a simple recurrence.",
+        "You can arrive from one or two steps below. Count the ways to reach each predecessor."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Min Cost Climbing Stairs",
+      "difficulty": "Easy",
+      "concepts": [
+        "1D DP"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+      "why": "Builds on the previous problem by introducing state costs.",
+      "hints": [
+        "Builds on the previous problem by introducing state costs.",
+        "Treat the top as a position beyond the final stair. Which of the two previous steps is cheaper to leave?"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "House Robber",
+      "difficulty": "Medium",
+      "concepts": [
+        "1D DP"
+      ],
+      "stage": 1,
+      "leetcode": "https://leetcode.com/problems/house-robber/",
+      "why": "Learn how to optimize choices by considering previous states.",
+      "hints": [
+        "Learn how to optimize choices by considering previous states.",
+        "Compare skipping this house with taking its value plus the best total two houses back."
+      ]
+    },
+    {
+      "id": 4,
+      "title": "House Robber II",
+      "difficulty": "Medium",
+      "concepts": [
+        "Circular DP"
+      ],
+      "stage": 2,
+      "leetcode": "https://leetcode.com/problems/house-robber-ii/",
+      "why": "Extends the House Robber pattern to circular arrangements.",
+      "hints": [
+        "Extends the House Robber pattern to circular arrangements.",
+        "The first and last houses conflict. Solve two linear ranges, each excluding one endpoint. Handle one house separately."
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Unique Paths",
+      "difficulty": "Medium",
+      "concepts": [
+        "2D DP",
+        "Grid DP"
+      ],
+      "stage": 2,
+      "leetcode": "https://leetcode.com/problems/unique-paths/",
+      "why": "Introduces dynamic programming on grids.",
+      "hints": [
+        "Introduces dynamic programming on grids.",
+        "Every interior cell can be reached from above or from the left. How many paths reach a boundary cell?"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Minimum Path Sum",
+      "concepts": [
+        "Grid DP"
+      ],
+      "leetcode": "https://leetcode.com/problems/minimum-path-sum/",
+      "difficulty": "Medium",
+      "hints": [
+        "Which predecessors can reach each cell?",
+        "Add the cell cost to the smaller reachable predecessor, treating borders separately."
+      ],
+      "stage": 2
+    },
+    {
+      "id": 5,
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "concepts": [
+        "DP",
+        "Sequence"
+      ],
+      "stage": 2,
+      "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "why": "Introduces sequence-based dynamic programming.",
+      "hints": [
+        "Introduces sequence-based dynamic programming.",
+        "Track the longest increasing subsequence ending at each index. Which earlier values can precede the current one?"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "concepts": [
+        "Unbounded Knapsack",
+        "1D DP"
+      ],
+      "stage": 3,
+      "leetcode": "https://leetcode.com/problems/coin-change/",
+      "why": "Learn optimization DP using repeated choices.",
+      "hints": [
+        "Learn optimization DP using repeated choices.",
+        "Start with zero coins for amount zero. For each amount, try removing one coin and checking whether the remainder is reachable."
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Longest Common Subsequence",
+      "difficulty": "Medium",
+      "concepts": [
+        "2D DP",
+        "Strings"
+      ],
+      "stage": 3,
+      "leetcode": "https://leetcode.com/problems/longest-common-subsequence/",
+      "why": "One of the most important 2D dynamic programming problems.",
+      "hints": [
+        "One of the most important 2D dynamic programming problems.",
+        "Compare the last characters of two prefixes. If they differ, try dropping the last character of either prefix."
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Word Break",
+      "concepts": [
+        "Prefix DP"
+      ],
+      "leetcode": "https://leetcode.com/problems/word-break/",
+      "difficulty": "Medium",
+      "hints": [
+        "Which prefix cuts leave a dictionary word?",
+        "Mark the empty prefix reachable and try every earlier reachable cut."
+      ],
+      "stage": 3
+    },
+    {
+      "id": 9,
+      "title": "Partition Equal Subset Sum",
+      "difficulty": "Medium",
+      "concepts": [
+        "Knapsack DP"
+      ],
+      "stage": 4,
+      "leetcode": "https://leetcode.com/problems/partition-equal-subset-sum/",
+      "why": "Introduces subset and knapsack-style dynamic programming.",
+      "hints": [
+        "Introduces subset and knapsack-style dynamic programming.",
+        "An odd total cannot split equally. For an even total, track sums up to half and update backwards to use each value once."
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Edit Distance",
+      "difficulty": "Hard",
+      "concepts": [
+        "2D DP",
+        "Strings"
+      ],
+      "stage": 5,
+      "leetcode": "https://leetcode.com/problems/edit-distance/",
+      "why": "A classic dynamic programming problem that combines multiple state transitions.",
+      "hints": [
+        "A classic dynamic programming problem that combines multiple state transitions.",
+        "For two prefixes, consider inserting, deleting, or replacing the last character. Initialize the cost of converting an empty prefix."
+      ]
+    },
+    {
+      "id": 12,
+      "title": "N-th Tribonacci Number",
+      "concepts": [
+        "Recurrence"
+      ],
+      "leetcode": "https://leetcode.com/problems/n-th-tribonacci-number/",
+      "difficulty": "Easy",
+      "hints": [
+        "How many earlier terms must survive?",
+        "Start with 0, 1, 1 and slide three values forward together."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 13,
+      "title": "Pascal's Triangle",
+      "concepts": [
+        "Grid DP"
+      ],
+      "leetcode": "https://leetcode.com/problems/pascals-triangle/",
+      "difficulty": "Easy",
+      "hints": [
+        "Where do interior values come from?",
+        "Set each border to one and combine adjacent entries from the previous row."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 14,
+      "title": "Unique Paths II",
+      "concepts": [
+        "Grid DP"
+      ],
+      "leetcode": "https://leetcode.com/problems/unique-paths-ii/",
+      "difficulty": "Medium",
+      "hints": [
+        "How should an obstacle affect incoming paths?",
+        "Zero blocked cells before accumulating the number of ways from above and left."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 16,
+      "title": "Decode Ways",
+      "concepts": [
+        "String DP"
+      ],
+      "leetcode": "https://leetcode.com/problems/decode-ways/",
+      "difficulty": "Medium",
+      "hints": [
+        "When can two digits form a letter?",
+        "Count valid single digits and pairs from 10 through 26. A zero cannot stand alone."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 18,
+      "title": "Target Sum",
+      "concepts": [
+        "Counting DP"
+      ],
+      "leetcode": "https://leetcode.com/problems/target-sum/",
+      "difficulty": "Medium",
+      "hints": [
+        "How can two choices reach the same running sum?",
+        "Build a fresh frequency map of plus and minus transitions at every step."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 19,
+      "title": "Coin Change II",
+      "concepts": [
+        "Knapsack"
+      ],
+      "leetcode": "https://leetcode.com/problems/coin-change-ii/",
+      "difficulty": "Medium",
+      "hints": [
+        "How can you avoid counting different orders twice?",
+        "Loop over coin types first, then update amounts upwards starting at the coin value."
+      ],
+      "stage": 5
+    },
+    {
+      "id": 20,
+      "title": "Distinct Subsequences",
+      "concepts": [
+        "String DP"
+      ],
+      "leetcode": "https://leetcode.com/problems/distinct-subsequences/",
+      "difficulty": "Hard",
+      "hints": [
+        "Can you skip the current source character?",
+        "Always count skips and add matches from the previous diagonal. An empty target has one match."
+      ],
+      "stage": 5
+    }
+  ]
+}

@@ -11,412 +11,617 @@ body,
   height: 100%;
 }
 
-.intro-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: rgba(3, 3, 15, 0.75);
-  backdrop-filter: blur(4px);
-}
-
-.intro-content {
-  text-align: center;
-  color: white;
-}
-
-.intro-content h1 {
-  font-size: 4rem;
-  letter-spacing: 0.4rem;
-  margin: 0;
-  opacity: 0;
-  animation: introFadeUp 1.2s ease forward;
-}
-
-.intro-tagline {
-  font-size: 1.3rem;
-  opacity: 0;
-  animation: introFadeUp 1s ease 0.5s forwards;
-}
-
-.intro-realms {
-  margin: 1.5rem 0;
-  opacity: 0;
-  animation: introFadeUp 1s ease 0.7s forwards;
-}
-
-.intro-content button {
-  padding: 0.8rem 1.8rem;
-  border: 1px solid white;
-  background: transparent;
-  color: white;
-  cursor: pointer;
-  font-size: 1rem;
-  opacity: 0;
-  animation: introFadeUp 1s ease 0.9s forwards;
-}
-
-.intro-content button:hover {
-  background: white;
-  color: black;
-}
-@keyframes introFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.world-hint {
-  position: fixed;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-
-  padding: 10px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-
-  background: rgba(5, 5, 16, 0.65);
-  backdrop-filter: blur(8px);
-
-  color: white;
-  font-size: 0.9rem;
-  letter-spacing: 0.04rem;
-
-  animation: hintFade 8s forwards;
-  pointer-events: none;
-}
-
-@keyframes hintFade {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 10px);
-  }
-
-  15% {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
-  75% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
-/* ============================= */
 /* L3PTARA AUTH SCREEN */
 /* ============================= */
 
 .auth-page {
-    width: 100vw;
-    height: 100vh;
+  width: 100vw;
+  height: 100vh;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
-    background:
-        radial-gradient(
-            circle at 50% 35%,
-            rgba(70, 80, 180, 0.18),
-            transparent 45%
-        ),
-        #050510;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(70, 80, 180, 0.18),
+      transparent 45%
+    ),
+    #050510;
 
-    color: white;
+  color: white;
 
-    position: relative;
-    overflow: hidden;
+  position: relative;
+  overflow: hidden;
 }
-
 
 /* Star-like background */
 
 .auth-stars {
-    position: absolute;
-    inset: 0;
+  position: absolute;
+  inset: 0;
 
-    background-image:
-        radial-gradient(
-            white 1px,
-            transparent 1px
-        );
+  background-image: radial-gradient(white 1px, transparent 1px);
 
-    background-size: 80px 80px;
+  background-size: 80px 80px;
 
-    opacity: 0.18;
+  opacity: 0.18;
 
-    animation: starMove 20s linear infinite;
+  animation: starMove 20s linear infinite;
 }
-
 
 @keyframes starMove {
+  from {
+    transform: translateY(0);
+  }
 
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(80px);
-    }
-
+  to {
+    transform: translateY(80px);
+  }
 }
-
 
 /* Logo */
 
 .auth-logo {
+  position: relative;
 
-    position: relative;
+  font-size: 4rem;
+  font-weight: 800;
 
-    font-size: 4rem;
-    font-weight: 800;
+  letter-spacing: 0.15em;
 
-    letter-spacing: 0.15em;
+  margin-bottom: 5px;
 
-    margin-bottom: 5px;
-
-    text-shadow:
-        0 0 15px rgba(140, 150, 255, 0.8),
-        0 0 40px rgba(80, 90, 255, 0.4);
-
+  text-shadow:
+    0 0 15px rgba(140, 150, 255, 0.8),
+    0 0 40px rgba(80, 90, 255, 0.4);
 }
-
 
 .logo-three {
+  font-size: 3.2rem;
 
-    font-size: 3.2rem;
-
-    margin: 0 2px;
-
+  margin: 0 2px;
 }
-
 
 .auth-subtitle {
+  position: relative;
 
-    position: relative;
+  margin-top: 0;
+  margin-bottom: 35px;
 
-    margin-top: 0;
-    margin-bottom: 35px;
+  letter-spacing: 0.45em;
 
-    letter-spacing: 0.45em;
+  font-size: 0.75rem;
 
-    font-size: 0.75rem;
-
-    opacity: 0.55;
-
+  opacity: 0.55;
 }
-
 
 /* Glass card */
 
 .auth-card {
+  position: relative;
 
-    position: relative;
+  width: 380px;
 
-    width: 380px;
+  padding: 40px;
 
-    padding: 40px;
+  border-radius: 24px;
 
-    border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
 
-    background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 
-    border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
 
-    backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 
-    -webkit-backdrop-filter: blur(20px);
-
-    box-shadow:
-        0 20px 80px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-
+  box-shadow:
+    0 20px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
-
 
 .auth-card h2 {
+  margin: 0;
 
-    margin: 0;
-
-    font-size: 1.8rem;
-
+  font-size: 1.8rem;
 }
-
 
 .auth-description {
+  margin-top: 8px;
+  margin-bottom: 30px;
 
-    margin-top: 8px;
-    margin-bottom: 30px;
+  font-size: 0.9rem;
 
-    font-size: 0.9rem;
-
-    opacity: 0.55;
-
+  opacity: 0.55;
 }
-
 
 /* Inputs */
 
 .input-group {
+  display: flex;
 
-    display: flex;
+  flex-direction: column;
 
-    flex-direction: column;
+  gap: 8px;
 
-    gap: 8px;
-
-    margin-bottom: 18px;
-
+  margin-bottom: 18px;
 }
-
 
 .input-group label {
+  font-size: 0.75rem;
 
-    font-size: 0.75rem;
+  letter-spacing: 0.08em;
 
-    letter-spacing: 0.08em;
-
-    opacity: 0.65;
-
+  opacity: 0.65;
 }
-
 
 .input-group input {
+  width: 100%;
 
-    width: 100%;
+  box-sizing: border-box;
 
-    box-sizing: border-box;
+  padding: 13px 15px;
 
-    padding: 13px 15px;
+  border-radius: 12px;
 
-    border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 
-    border: 1px solid rgba(255, 255, 255, 0.12);
+  outline: none;
 
-    outline: none;
+  background: rgba(0, 0, 0, 0.25);
 
-    background: rgba(0, 0, 0, 0.25);
+  color: white;
 
-    color: white;
+  font-size: 0.95rem;
 
-    font-size: 0.95rem;
-
-    transition: 0.25s;
-
+  transition: 0.25s;
 }
-
 
 .input-group input::placeholder {
-
-    color: rgba(255, 255, 255, 0.3);
-
+  color: rgba(255, 255, 255, 0.3);
 }
-
 
 .input-group input:focus {
+  border-color: rgba(150, 160, 255, 0.7);
 
-    border-color: rgba(150, 160, 255, 0.7);
-
-    box-shadow:
-        0 0 20px rgba(100, 110, 255, 0.15);
-
+  box-shadow: 0 0 20px rgba(100, 110, 255, 0.15);
 }
-
 
 /* Main button */
 
 .auth-button {
+  width: 100%;
 
-    width: 100%;
+  margin-top: 8px;
 
-    margin-top: 8px;
+  padding: 14px;
 
-    padding: 14px;
+  border: none;
 
-    border: none;
+  border-radius: 12px;
 
-    border-radius: 12px;
+  background: rgba(120, 130, 255, 0.85);
 
-    background: rgba(120, 130, 255, 0.85);
+  color: white;
 
-    color: white;
+  font-size: 0.9rem;
 
-    font-size: 0.9rem;
+  font-weight: 700;
 
-    font-weight: 700;
+  letter-spacing: 0.08em;
 
-    letter-spacing: 0.08em;
+  cursor: pointer;
 
-    cursor: pointer;
-
-    transition: 0.25s;
-
+  transition: 0.25s;
 }
-
 
 .auth-button:hover {
+  transform: translateY(-2px);
 
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 8px 30px rgba(100, 110, 255, 0.35);
-
+  box-shadow: 0 8px 30px rgba(100, 110, 255, 0.35);
 }
-
 
 /* Login/Register switch */
 
 .auth-switch {
+  display: flex;
 
-    display: flex;
+  justify-content: center;
 
-    justify-content: center;
+  gap: 6px;
 
-    gap: 6px;
+  margin-top: 25px;
 
-    margin-top: 25px;
+  font-size: 0.8rem;
 
-    font-size: 0.8rem;
-
-    opacity: 0.6;
-
+  opacity: 0.6;
 }
-
 
 .auth-switch button {
+  border: none;
 
-    border: none;
+  background: none;
 
-    background: none;
+  color: #aeb5ff;
 
-    color: #aeb5ff;
+  cursor: pointer;
 
-    cursor: pointer;
-
-    font-weight: 600;
-
+  font-weight: 600;
 }
 
-
 .auth-switch button:hover {
-
-    text-decoration: underline;
-
+  text-decoration: underline;
+}
+.explorer {
+  height: 100dvh;
+  background: radial-gradient(ellipse at center, #222643, #080b19 72%);
+  color: #f4f3ff;
+  font-family: system-ui, sans-serif;
+}
+.explorer-header {
+  position: fixed;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.explorer-header {
+  inset: 0 0 auto;
+  justify-content: space-between;
+  padding: 0.8rem clamp(0.75rem, 4vw, 2rem);
+  background: linear-gradient(#080b19e8, transparent);
+}
+.explorer-header h1 {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  letter-spacing: 0.18em;
+}
+.explorer-header > div {
+  display: flex;
+  gap: 0.5rem;
+}
+.explorer button,
+.guest-button {
+  border: 1px solid #9997c36b;
+  border-radius: 0.55rem;
+  color: #f4f3ff;
+  background: #262643;
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+.explorer button:hover,
+.explorer button[aria-pressed="true"],
+.guest-button:hover {
+  background: #413969;
+}
+.explorer button:focus-visible,
+.explorer a:focus-visible,
+.guest-button:focus-visible {
+  outline: 2px solid #9fe6f4;
+  outline-offset: 2px;
+}
+.guest-button {
+  margin-top: 0.75rem;
+  width: 100%;
+}
+.map-fallback {
+  padding: 5rem 1rem 0;
+  text-align: center;
+}
+body {
+  font-family: system-ui, sans-serif;
+  background: #080b19;
+}
+.auth-page {
+  height: auto;
+  min-height: 100dvh;
+  padding: 2rem 0;
+}
+.auth-card {
+  max-width: 92vw;
+}
+.auth-logo {
+  font-size: clamp(2rem, 10vw, 4rem);
+}
+.auth-stars {
+  pointer-events: none;
+  animation: none;
+}
+.explorer {
+  background:
+    radial-gradient(ellipse at 25% 30%, #292b52, transparent 54%),
+    radial-gradient(ellipse at 70% 80%, #152e40, transparent 50%), #090c19;
+  overflow: hidden;
+}
+.explorer-header {
+  z-index: 6;
+}
+.explorer-header h1 span,
+.realm-panel small,
+.resume small,
+.atlas small {
+  color: #b5adff;
+}
+.explorer small {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+.explorer .marker {
+  white-space: nowrap;
+  background: #101426f5;
+  border-radius: 2rem;
+  padding: 0.38rem 0.7rem;
+  font-size: 0.83rem;
+  box-shadow: 0 4px 16px #0004;
+}
+.marker span {
+  color: #a5ebd6;
+}
+.explorer footer {
+  position: fixed;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+.explorer .resume {
+  display: grid;
+  text-align: left;
+  gap: 0.32rem;
+  min-width: min(310px, 87vw);
+  background: #191d36;
+  padding: 1rem 1.25rem;
+  border: 1px solid #7f77bc;
+}
+.explorer .resume strong {
+  font-size: 1.05rem;
+}
+.explorer .shade {
+  position: fixed;
+  inset: 0;
+  background: #03051566;
+  z-index: 10;
+}
+.realm-panel {
+  overflow-wrap: anywhere;
+}
+.realm-panel h3,
+.realm-panel details,
+.realm-panel .session {
+  margin: 1.2rem 0 0.55rem;
+}
+.realm-panel summary {
+  cursor: pointer;
+  color: #c8c0ff;
+  margin-bottom: 1rem;
+}
+.realm-panel input,
+.realm-panel select {
+  width: 100%;
+  display: block;
+  margin: 0.4rem 0 0.85rem;
+  padding: 0.7rem;
+  color: white;
+  background: #252743;
+  border: 1px solid #605b89;
+  border-radius: 0.55rem;
+}
+.realm-panel .realm-row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 0.4rem 0;
+}
+.realm-panel .realm-row progress {
+  display: block;
+}
+.explorer .sync {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 30;
+  background: #48382d;
+}
+.atlas {
+  margin: 5rem auto 0;
+  width: min(580px, 90vw);
+  max-height: calc(100dvh - 205px);
+  overflow: auto;
+}
+.atlas button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 1rem;
+  margin: 0.65rem 0;
+}
+.atlas p {
+  color: #c6c5dc;
+  margin-top: 0.3rem;
+}
+.quest-reward {
+  animation: appear 0.28s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (max-width: 650px) {
+  .explorer-header button,
+  .explorer .marker {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.48rem;
+  }
+  .explorer-header h1 {
+    letter-spacing: 0.08em;
+  }
+  .quest-stage li {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quest-reward {
+    animation: none;
+  }
+}
+.explorer .resume strong {
+  text-wrap: balance;
+}
+.explorer .marker:hover {
+  border-color: #c9cafa;
+}
+.realm-panel .quest-actions a {
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.55rem;
+  background: #6251c0;
+  color: white;
+  text-decoration: none;
+}
+.explorer .resume:hover {
+  background: #292e50;
+}
+.explorer .realm-panel .close-btn {
+  padding: 0.35rem 0.6rem;
+}
+.explorer .realm-panel h2 {
+  font-size: 1.35rem;
+}
+.explorer {
+  background: #010106;
+}
+.explorer .marker {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.explorer .marker.active,
+.explorer .marker:focus-visible {
+  opacity: 1;
+}
+.entry {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 31px;
+  padding: 8vh 1rem 0;
+  z-index: 15;
+  background: rgba(4, 4, 18, 0.73);
+  backdrop-filter: blur(5px);
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+}
+.entry h2 {
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 500;
+}
+.entry p {
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: bold;
+}
+.explorer .entry button {
+  font:
+    20px Arial,
+    sans-serif;
+  background: transparent;
+  border: 1px solid white;
+  border-radius: 0;
+  padding: 16px 35px;
+  outline: none;
+}
+.explorer .entry button:hover,
+.explorer .entry button:focus-visible {
+  background: #ffffff12;
+}
+.portrait,
+.pfp {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  border: 2px solid #b6a6ff;
+  display: block;
+  margin: 0.65rem auto;
+}
+.pfp {
+  width: 26px;
+  height: 26px;
+  display: inline;
+  margin: 0 0.35rem 0 0;
+}
+.realm-panel textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 0.7rem;
+  background: #121324;
+  color: #fff;
+  border: 1px solid #8178b2;
+  border-radius: 0.5rem;
+}
+.explorer .quest-stage li button:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: #bce7ff;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.trial {
+  background: #21213c;
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+}
+.trial button,
+.realm-panel details button {
+  margin: 0.28rem;
+}
+.trial summary {
+  margin: 0;
+  cursor: pointer;
+}
+.treeNodes > div {
+  display: flex;
+  justify-content: space-around;
+}
+.dpgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  align-items: center;
+  gap: 0.25rem;
+}
+.dpgrid input,
+.dpgrid span {
+  margin: 0;
+  padding: 0.8rem;
+  text-align: center;
+}
+.dpgrid .lit {
+  background: #585198;
+}
+.realm-panel details:not([open]) summary {
+  margin-bottom: 0;
+}
+.realm-panel .quest-stage li {
+  flex-wrap: nowrap;
+}
+@media (max-width: 480px) {
+  .realm-panel .quest-stage li {
+    font-size: 0.88rem;
+  }
+  .entry {
+    gap: 24px;
+  }
 }

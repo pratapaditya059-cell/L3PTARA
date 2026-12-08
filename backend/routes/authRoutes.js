@@ -9,9 +9,9 @@ router.post("/register", async (req, res) => {
 
     try {
 
-        const { username, email, password } = req.body;
+        const { username, email, password } = req.body || {};
 
-        if (!username || !email || !password) {
+        if (![username,email,password].every(value => typeof value === "string" && value.length > 0)) {
             return res.status(400).json({
                 message: "All fields are required"
             });
@@ -60,9 +60,9 @@ router.post("/login", async (req, res) => {
 
     try {
 
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
 
-        if (!email || !password) {
+        if (![email,password].every(value => typeof value === "string" && value.length > 0)) {
             return res.status(400).json({
                 message: "Email and password are required"
             });

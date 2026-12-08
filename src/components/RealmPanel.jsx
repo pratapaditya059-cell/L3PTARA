@@ -1,644 +1,197 @@
-import { trees } from "../data/trees";
+import { Trial, Coach } from "./Studio";
+import { useState } from "react";
+import { level, currentTitle, titles, rewards } from "../journal";
+import { requestSageHint } from "../api";
 import "./RealmPanel.css";
-import { arrays } from "../data/arrays";
-import { graphs } from "../data/graphs";
-import { dp } from "../data/dp";
-import { useState,useEffect } from "react";
 
-const realmInfo = {
-  trees: {
-    title: "🌲 Trees Realm",
-    subtitle:
-      "Master recursion and tree traversal through progressively challenging problems.",
-  },
-
-  arrays: {
-    title: "🏘️ Arrays Realm",
-    subtitle:
-      "Strengthen your fundamentals with essential array problems.",
-  },
-
-  graphs: {
-    title: "⚡ Graphs Realm",
-    subtitle:
-      "Learn graph traversal, shortest paths and advanced graph algorithms.",
-  },
-
-  dp: {
-    title: "⛰️ DP Realm",
-    subtitle:
-      "Master optimization techniques through dynamic programming.",
-  },
-};
-
-const realmData = {
-  trees,
-  arrays,
-  graphs,
-  dp,
-};
-
-function RealmPanel({ realm, onClose }) {
-  if (!realm) return null;
-
-  const [showPath,setShowPath]=useState(false);
-
-  const [solvedProblems,setSolvedProblems]=useState([]);
-
-  const [showPopup,setShowPopup]=
-useState(false);
-
-const [popupMessage,setPopupMessage]=
-useState("");
-
-  const [xp,setXp]=useState(0);
-
-  const problems = realmData[realm];
-
-  const unsolvedProblems=problems.filter(
-(problem)=>!solvedProblems.includes(problem.id)
-);
-
-const completedProblems =
-problems.length - unsolvedProblems.length;
-
-const completionPercentage = Math.floor(
-(completedProblems*100)/problems.length
-);
-const nextTitle=getNextTitle();
-
-const [achievements,setAchievements]=useState([]);
-
-  const recommendation=
-
-unsolvedProblems.length>0
-
-?
-
-unsolvedProblems[0]
-
-:
-
-null;
-  
-  useEffect(()=>{
-const storedProblems=
-JSON.parse(
-localStorage.getItem(
-`${realm}Solved`
-)
-) || [];
-
-setSolvedProblems(storedProblems);
-
-},[realm]);
-
-useEffect(()=>{
-const storedXp=
-JSON.parse(
-localStorage.getItem("xp")
-) || 0;
-
-setXp(storedXp);
-
-},[]);
-
-useEffect(()=>{
-
-const storedAchievements=
-JSON.parse(
-localStorage.getItem("achievements")
-) || [];
-
-setAchievements(storedAchievements);
-
-},[]);
-
-useEffect(()=>{
-
-setPopupMessage(
-
-"QUEST COMPLETED!!"
-
-);
-
-
-
-},[]);
-
-function getNextTitle(){
-
-if(xp<100){
-return{
-title:"PROBLEM EXPLORER",
-remaining:100-xp
-};
-}
-
-
-if(xp<250){
-return{
-title:"REALM EXPLORER",
-remaining:250-xp
-};
-}
-
-
-if(xp<500){
-return{
-title:"TREE SAGE",
-remaining:500-xp
-};
-}
-
-
-if(xp<1000){
-return{
-title:"DSA CONQUEROR",
-remaining:1000-xp
-};
-}
-
-
-return{
-title:"MAX TITLE ACHIEVED",
-remaining:0
-};
-
-}
-
-function getLevel(){
-
-return Math.floor(xp/100)+1;
-
-}
-
-function getTitle(){
-
-if(xp<100){
-return "DSA NOVICE";
-}
-
-if(xp<250){
-return "PROBLEM EXPLORER";
-}
-
-if(xp<500){
-return "REALM EXPLORER";
-}
-
-if(xp<1000){
-return "TREE SAGE";
-}
-
-return "DSA CONQUEROR";
-
-}
-
-function getTitleFromXp(value){
-
-if(value<100){
-return "DSA NOVICE";
-}
-
-if(value<250){
-return "PROBLEM EXPLORER";
-}
-
-if(value<500){
-return "REALM EXPLORER";
-}
-
-if(value<1000){
-return "TREE SAGE";
-}
-
-return "DSA CONQUEROR";
-
-}
-
-function getXp(problem){
-
-  if(!problem){
-    return 0;
-  }
-
-if(problem.difficulty==="Easy"){
-    return 25;
-}
-
-if(problem.difficulty==="Medium"){
-    return 50;
-}
-
-return 100;
-
-}
-
-function unlockAchievement(name){
-
-if(achievements.includes(name)){
-    return;
-}
-
-const updated=[
-
-...achievements,
-name
-
-];
-
-setAchievements(updated);
-
-localStorage.setItem(
-"achievements",
-JSON.stringify(updated)
-);
-return true;
-}
-
-  const stages={};
-  problems.forEach((problem)=>{
-
-    if(!stages[problem.stage]){
-
-        stages[problem.stage]=[];
-
+function SageHint({ realm, problem, guest }) {
+  const [hints, setHints] = useState([]);
+  const [loading, setLoading] = useState(false);
+  async function ask() {
+    if (loading) return;
+    setLoading(true);
+    const step = hints.length + 1;
+    let answer;
+    try {
+      if (!guest)
+        answer = (await requestSageHint(realm, problem.id, step)).hint;
+    } catch {
+      /* A local hint is available even when the provider is offline. */
     }
-
-    stages[problem.stage].push(problem);
-
-});
-
-function closePopup(){
-
-setShowPopup(false);
-
-}
-
+    const fallback = problem.hints[step - 1];
+    setHints((previous) => [
+      ...previous,
+      { source: answer ? "AI Sage" : "Study hint", text: answer || fallback },
+    ]);
+    setLoading(false);
+  }
   return (
-    <div className="realm-panel">
-      <button className="close-btn" onClick={onClose}>
-        ✕
-      </button>
-
-<h1>{realmInfo[realm].title}</h1>
-<h3>
-{getTitle()}
-</h3>
-<h4>
-LEVEL : {getLevel()}
-</h4>
-
-<p>
-XP : {xp}
-</p>
-
-<p>
-Next Title :
-{nextTitle.title}
-</p>
-
-<p>
-{nextTitle.remaining}
-XP remaining.
-</p>
-
-<p>
-{completedProblems}/{problems.length}
-Completed
-</p>
-<div className="progress-bar">
-
-<div
-className="progress-fill"
-style={{
-width:`${completionPercentage}%`
-}}
->
-
-</div>
-
-</div>
-
-<p>
-Progress : {completionPercentage}%
-</p>
-
-<p>
-{realmInfo[realm].description}
-</p>
-<p className="problem-count">
-    {problems.length} Curated Problems
-</p>
-
-<p className="realm-subtitle">
-    {realmInfo[realm].subtitle}
-</p>
-{
-  recommendation
-  ?
-  (
-
-      <div className="recommendation-card">
-        <p className="card-label">🌟 L3PTARA Sage Recommends</p>
-
-        <h2>{recommendation.title}</h2>
-
-        <span className="difficulty easy">
-          {recommendation.difficulty}
-        </span>
-
-        <div className="concepts">
-          {recommendation.concepts.map((concept) => (
-            <span key={concept} className="chip">
-              {concept}
-            </span>
-          ))}
-        </div>
-
-        <p className="reason">{recommendation.why}</p>
-
-        <a
-          className="solve-btn"
-          href={recommendation.leetcode}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Solve on LeetCode →
-        </a>
-        <button
-onClick={()=>
-setShowPath(!showPath)
-}
->
-Explore Learning Path
-</button>
-{
-showPath &&
-(
-<div>
-
-{
-showPath && (
-
-<div>
-
-{
-
-Object.entries(stages).map(
-([stage,problems])=>(
-
-<div key={stage}>
-
-<h1>
-    Stage {stage}
-</h1>
-
-
-{
-
-problems.map((problem)=>(
-
-<div key={problem.id}>
-
-    <p>
-        {
-
-solvedProblems.includes(problem.id)
-
-?
-
-"✓"
-
-:
-
-"○"
-
-}
-
-{problem.title}
-    </p>
-
-   {
-solvedProblems.includes(problem.id)
-
-?
-
-(
-
-<button>
-
-Solved
-
-</button>
-
-)
-
-:
-
-(
-
-<>
-
-<button
-onClick={()=>
-window.open(
-problem.leetcode,
-"_blank"
-)
-}
->
-Solve
-</button>
-
-
-<button
-onClick={()=>{
-
-const oldXp=xp;
-
-const oldLevel=getLevel();
-
-const oldTitle=getTitle();
-
-setSolvedProblems((prev)=>{
-
-if(prev.includes(problem.id)){
-return prev;
-}
-
-const firstBloodUnlocked =
-unlockAchievement("First Blood");
-
-const updated=[
-
-...prev,
-problem.id
-
-];
-
-
-localStorage.setItem(
-
-`${realm}Solved`,
-
-JSON.stringify(updated)
-
-);
-
-const earnedXp=getXp(problem);
-
-setXp((prev)=>{
-
-const updatedXp=prev+earnedXp;
-
-localStorage.setItem(
-"xp",
-JSON.stringify(updatedXp)
-);
-
-return updatedXp;
-
-});
-
-const newXp=oldXp+getXp(problem);
-const newLevel=
-Math.floor(newXp/100)+1;
-const newTitle=
-getTitleFromXp(newXp);
-
-let message="";
-
-message+="QUEST COMPLETED!!\n\n";
-
-message+=`+${getXp(problem)} XP\n\n`;
-
-
-if(oldLevel!==newLevel){
-
-message+="LEVEL UP!!\n";
-
-message+=`LEVEL ${newLevel}\n\n`;
-
-}
-
-
-if(oldTitle!==newTitle){
-
-message+="NEW TITLE!!\n";
-
-message+=`${newTitle}\n\n`;
-
-}
-
-if(firstBloodUnlocked){
-
-    message += "🏆 ACHIEVEMENT UNLOCKED!!\n";
-
-    message += "First Blood\n\n";
-
-}
-
-message+=`TOTAL XP : ${newXp}`;
-
-setPopupMessage(message);
-
-setShowPopup(true);
-
-return updated;
-
-});
-
-}}
->
-I've Solved It
-</button>
-
-</>
-
-)
-
-}
-
-</div>
-
-))
-
-}
-
-
-</div>
-
-)
-
-)
-
-}
-
-</div>
-
-)
-}
-
-</div>
-)
-}
-      </div>
-      )
-
-:
-
-(
-
-<div>
-
-<h1>
-
-REALM COMPLETED !!
-
-</h1>
-
-
-<p>
-
-Congratulations Sage.
-
-</p>
-
-</div>
-
-)
-
-}
-
-{
-
-showPopup && (
-
-<div className="popup">
-
-<h2>
-
-{popupMessage}
-
-</h2>
-
-<button
-onClick={closePopup}
->
-
-Continue Journey
-
-</button>
-
-</div>
-
-)
-
-}
+    <div className="sage-hint" aria-live="polite">
+      {hints.map((h, i) => (
+        <p className="sage-response" key={i}>
+          <strong>
+            {h.source} · {i + 1}
+          </strong>
+          <br />
+          {h.text}
+        </p>
+      ))}
+      {hints.length < 2 && (
+        <button disabled={loading} onClick={ask}>
+          {loading
+            ? "Thinking…"
+            : hints.length
+              ? "Stronger hint"
+              : guest
+                ? "Get a hint"
+                : "Ask AI Sage"}
+        </button>
+      )}
     </div>
   );
 }
 
-export default RealmPanel;
+export default function RealmPanel({
+  initialQuest,
+  realm,
+  stats,
+  update,
+  guest,
+  onClose,
+}) {
+  const { name: title, problems, count: completed } = realm;
+  const [chosen, choose] = useState(initialQuest);
+  const next = chosen || realm.next;
+  const { xp, completed: solved, achievements } = stats;
+  const [showPath, setShowPath] = useState(true);
+  const [reward, setReward] = useState(null);
+  const upcomingTitle = titles.find(([threshold]) => xp < threshold);
+  const stages = Object.groupBy(problems, (p) => p.stage);
+  function markSolved(problem) {
+    if (solved.includes(problem.key)) return;
+    const earned = rewards[problem.difficulty];
+    const total = xp + earned;
+    if (!update({ completed: [problem.key], lastRealm: realm.id })) return;
+    choose(null);
+    setReward({
+      earned,
+      xp: total,
+      firstBlood: !achievements.length,
+      levelUp: level(total) > level(xp),
+      title:
+        currentTitle(total) !== currentTitle(xp) ? currentTitle(total) : null,
+    });
+    document.querySelector(".realm-panel")?.scrollTo(0, 0);
+  }
+  return (
+    <aside className="realm-panel" aria-label={title}>
+      <button className="close-btn" onClick={onClose} aria-label="Close realm">
+        ✕
+      </button>
+      <h2>{title}</h2>
+      <p className="realm-subtitle">
+        {currentTitle(xp)} · Level {level(xp)} · {xp} XP
+      </p>
+      {upcomingTitle && (
+        <p>
+          {upcomingTitle[0] - xp} XP to {upcomingTitle[1]}
+        </p>
+      )}
+      <progress
+        value={completed}
+        max={problems.length}
+        aria-label="Realm progress"
+      />
+      <p>
+        {completed} of {problems.length} quests completed
+      </p>
+
+      <Trial id={realm.id} />
+      {reward && (
+        <section className="quest-reward" aria-label="Quest rewards">
+          <strong>Quest complete · +{reward.earned} XP</strong>
+          <p>
+            {reward.xp} total XP
+            {reward.levelUp && ` · Level ${level(reward.xp)} unlocked`}
+          </p>
+          {reward.title && <p>Title unlocked · {reward.title}</p>}
+          {reward.firstBlood && <p>Achievement unlocked · First Blood</p>}
+          <button onClick={() => setReward(null)}>Continue journey</button>
+        </section>
+      )}
+      {next ? (
+        <section className="recommendation-card">
+          <p className="card-label">
+            {next.stage === 4
+              ? "Boss quest"
+              : next.stage === 5
+                ? "Optional challenge"
+                : "Core quest"}{" "}
+            · {next.difficulty} · {next.concepts.join(" / ")}
+          </p>
+          <h3>{next.title}</h3>
+
+          <div className="quest-actions">
+            <a href={next.leetcode} target="_blank" rel="noreferrer">
+              Open on LeetCode ↗
+            </a>
+            {!solved.includes(next.key) && (
+              <button onClick={() => markSolved(next)}>I’ve solved it</button>
+            )}
+          </div>
+          <SageHint
+            key={next.id}
+            realm={realm.id}
+            guest={guest}
+            problem={next}
+          />
+          {!guest && <Coach key={next.key} problem={next} />}
+        </section>
+      ) : (
+        <p className="card-label">Realm complete!</p>
+      )}
+      <button
+        className="path-toggle"
+        onClick={() => setShowPath(!showPath)}
+        aria-expanded={showPath}
+      >
+        {showPath ? "Hide learning path" : "Explore learning path"}
+      </button>
+      {showPath &&
+        Object.entries(stages).map(([stage, stageProblems]) => (
+          <section className="quest-stage" key={stage}>
+            <h3>
+              {stage === "4"
+                ? "Boss quest"
+                : stage === "5"
+                  ? "Optional challenges"
+                  : "Stage " + stage}
+            </h3>
+            <ul>
+              {stageProblems.map((problem) => (
+                <li key={problem.id}>
+                  <button
+                    onClick={() => {
+                      choose(problem);
+                      document
+                        .querySelector(".recommendation-card")
+                        ?.scrollIntoView();
+                    }}
+                  >
+                    {problem.title}
+                  </button>
+                  {solved.includes(problem.key) ? (
+                    <span>✓ Solved</span>
+                  ) : (
+                    <button onClick={() => markSolved(problem)}>
+                      I’ve solved it
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+    </aside>
+  );
+}

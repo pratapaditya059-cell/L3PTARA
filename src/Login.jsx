@@ -1,179 +1,83 @@
 import { useState } from "react";
-import { loginUser, registerUser, getProfile } from "./api";
+import { loginUser, registerUser } from "./api";
 
-function Login({ onLogin }) {
-
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [isRegistering, setIsRegistering] = useState(false);
-    const [username, setUsername] = useState("");
-
-    const handleLogin = async () => {
-
-        try {
-
-            const data = await loginUser(
-                email,
-                password
-            );
-            
-            alert("Login successful!");
-
-const profile = await getProfile();
-
-            
-            onLogin();
-
-        } catch (error) {
-
-            alert(error.message);
-
-        }
-
-    };
-
-    const handleRegister = async () => {
-
+export default function Login({ onLogin, onGuest }) {
+  const [register, setRegister] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  async function submit(event) {
+    event.preventDefault();
+    const { username, email, password } = Object.fromEntries(
+      new FormData(event.currentTarget),
+    );
+    setBusy(true);
+    setMessage("");
     try {
-
-        const data = await registerUser(
-            username,
-            email,
-            password
-        );
-
-        console.log(data);
-
-        alert("Registration successful! Please login.");
-
-        setIsRegistering(false);
-
-        setUsername("");
-        setEmail("");
-        setPassword("");
-
+      if (register) await registerUser(username, email, password);
+      await loginUser(email, password);
+      onLogin();
     } catch (error) {
-
-        alert(error.message);
-
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
     }
-
-};
-
-    return (
-    <div className="auth-page">
-
-        <div className="auth-stars"></div>
-
-        <div className="auth-logo">
-            <span>L</span>
-            <span className="logo-three">3</span>
-            <span>PTARA</span>
-        </div>
-
-        <p className="auth-subtitle">
-            ENTER THE REALM
+  }
+  return (
+    <main className="auth-page">
+      <div className="auth-stars" />
+      <h1 className="auth-logo">
+        L<span className="logo-three">3</span>PTARA
+      </h1>
+      <p className="auth-subtitle">THE DSA ARCHIPELAGO</p>
+      <form className="auth-card" onSubmit={submit}>
+        <h2>{register ? "Create your explorer" : "Welcome back"}</h2>
+        <p className="auth-description">
+          Explore four floating realms and master 80 DSA quests.
         </p>
-
-        <div className="auth-card">
-
-            <h2>
-                {isRegistering
-                    ? "Create Your Account"
-                    : "Welcome Back"}
-            </h2>
-
-            <p className="auth-description">
-                {isRegistering
-                    ? "Begin your journey through the realms."
-                    : "Continue your journey through L3PTARA."}
-            </p>
-
-            {isRegistering && (
-                <div className="input-group">
-
-                    <label>Username</label>
-
-                    <input
-                        type="text"
-                        placeholder="Choose your explorer name"
-                        value={username}
-                        onChange={(e) => {
-                            setUsername(e.target.value);
-                        }}
-                    />
-
-                </div>
-            )}
-
-            <div className="input-group">
-
-                <label>Email</label>
-
-                <input
-                    type="email"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => {
-                        setEmail(e.target.value);
-                    }}
-                />
-
-            </div>
-
-            <div className="input-group">
-
-                <label>Password</label>
-
-                <input
-                    type="password"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => {
-                        setPassword(e.target.value);
-                    }}
-                />
-
-            </div>
-
-            <button
-                className="auth-button"
-                onClick={
-                    isRegistering
-                        ? handleRegister
-                        : handleLogin
-                }
-            >
-                {isRegistering
-                    ? "BEGIN JOURNEY"
-                    : "ENTER REALM"}
-            </button>
-
-            <div className="auth-switch">
-
-                <span>
-                    {isRegistering
-                        ? "Already an explorer?"
-                        : "New to L3PTARA?"}
-                </span>
-
-                <button
-                    onClick={() => {
-                        setIsRegistering(!isRegistering);
-                    }}
-                >
-                    {isRegistering
-                        ? "Login"
-                        : "Create Account"}
-                </button>
-
-            </div>
-
+        {register && (
+          <label className="input-group">
+            Explorer name
+            <input name="username" required autoComplete="nickname" />
+          </label>
+        )}
+        <label className="input-group">
+          Email or login ID
+          <input name="email" required autoComplete="username" />
+        </label>
+        <label className="input-group">
+          Password
+          <input
+            name="password"
+            type="password"
+            required
+            autoComplete={register ? "new-password" : "current-password"}
+          />
+        </label>
+        <p role="status">{message}</p>
+        <button className="auth-button" disabled={busy}>
+          {busy ? "Connecting…" : register ? "Create account" : "Enter realms"}
+        </button>
+        <button
+          type="button"
+          className="guest-button"
+          disabled={busy}
+          onClick={onGuest}
+        >
+          Explore as guest
+        </button>
+        <div className="auth-switch">
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              setRegister(!register);
+              setMessage("");
+            }}
+          >
+            {register ? "Back to login" : "Create account"}
+          </button>
         </div>
-
-    </div>
-);
-
+      </form>
+    </main>
+  );
 }
-
-export default Login;
