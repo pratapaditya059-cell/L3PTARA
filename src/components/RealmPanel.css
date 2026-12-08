@@ -1,157 +1,93 @@
 .realm-panel {
   position: fixed;
-  top: 0;
-  right: 0;
-
-  width: 380px;
-  height: 100vh;
-  overflow-y:auto;
-
-  padding: 30px;
-
-  padding-bottom:50px;
-
-  background: rgba(15, 15, 30, 0.82);
-  backdrop-filter: blur(18px);
-
-  color: white;
-
-  box-shadow: -10px 0 35px rgba(0,0,0,.35);
-
+  inset: 0 0 0 auto;
+  width: min(100%, 430px);
+  overflow-y: auto;
+  padding: 1.5rem;
+  background: #121324;
+  color: #f4f3ff;
+  box-shadow: -10px 0 35px #0005;
   z-index: 20;
-  
-  animation: slideIn .4s ease;
+  line-height: 1.5;
 }
-
-@keyframes slideIn {
-  from {
-    transform: translateX(100%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
+.realm-panel h2 {
+  padding-right: 2.5rem;
 }
-
-.recommendation-card {
-  margin-top: 25px;
-
-  padding: 20px;
-
-  border-radius: 18px;
-
-  background: rgba(255,255,255,.06);
-
-  border: 1px solid rgba(255,255,255,.1);
-}
-
-.card-label {
-  color: gold;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-.difficulty {
-  display: inline-block;
-
-  margin: 15px 0;
-
-  padding: 6px 14px;
-
-  border-radius: 999px;
-
-  font-size: .85rem;
-}
-
-.easy {
-  background: #1f8f45;
-}
-
-.concepts {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-
-  margin: 15px 0;
-}
-
-.chip {
-  background: rgba(255,255,255,.08);
-
-  padding: 6px 12px;
-
-  border-radius: 999px;
-
-  font-size: .8rem;
-}
-
-.solve-btn {
-  display: inline-block;
-
-  margin-top: 20px;
-
-  padding: 12px 20px;
-
-  border-radius: 10px;
-
-  background: #6b5cff;
-
-  color: white;
-
-  text-decoration: none;
-
-  transition: .25s;
-}
-
-.solve-btn:hover {
-  transform: translateY(-2px);
-}
-
-.close-btn {
+.realm-panel .close-btn {
   position: absolute;
-
-  top: 20px;
-  right: 20px;
-
-  background: none;
-
-  border: none;
-
-  color: white;
-
-  font-size: 1.3rem;
-
-  cursor: pointer;
+  top: 1rem;
+  right: 1rem;
 }
-
-.progress-bar{
-
-width:100%;
-height:10px;
-
-border-radius:20px;
-
-background-color:#2b2b44;
-
-overflow:hidden;
-
-margin-top:10px;
-
+.realm-subtitle {
+  color: #c5b6fa;
+  margin-top: 0.5rem;
 }
-
-
-.progress-fill{
-
-height:100%;
-
-background:linear-gradient(
-to right,
-#7b61ff,
-#a855f7
-);
-
-border-radius:20px;
-
-transition:0.5s;
-
+.realm-panel progress {
+  width: 100%;
+  accent-color: #a18aff;
+  margin-top: 0.5rem;
+}
+.recommendation-card,
+.quest-reward {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  background: #20213a;
+  border: 1px solid #393758;
+}
+.card-label {
+  color: #f7cc83;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.reason {
+  margin-top: 0.5rem;
+}
+.concepts,
+.quest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+.chip {
+  border-radius: 1rem;
+  background: #38375a;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.8rem;
+}
+.realm-panel a {
+  color: #bde7ff;
+}
+.sage-hint,
+.quest-stage,
+.path-toggle {
+  margin-top: 1rem;
+}
+.sage-response {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 0.5rem;
+}
+.realm-panel button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.quest-stage ul {
+  list-style: none;
+}
+.quest-stage li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #393758;
+  padding: 0.65rem 0;
+}
+.quest-stage button {
+  flex-shrink: 0;
+}
+.quest-reward button {
+  margin-top: 0.5rem;
 }

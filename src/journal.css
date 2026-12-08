@@ -1,0 +1,377 @@
+.explorer .glass,
+.explorer .resume,
+.explorer .explorer-header button,
+.explorer .realm-panel {
+  background: linear-gradient(125deg, #282c4999, #13182cba);
+  backdrop-filter: blur(20px) saturate(125%);
+  border: 1px solid #d2d9ff30;
+  box-shadow:
+    inset 0 1px #ffffff0c,
+    0 12px 40px #02041433;
+}
+.explorer .glass {
+  border-radius: 20px;
+  padding: 24px;
+  color: #f7f8ff;
+  text-align: left;
+}
+.explorer button.glass:hover {
+  border-color: #bcb5ff99;
+  background-color: #37305d66;
+}
+.journal {
+  height: 100dvh;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 12% 20%, #30326999, transparent 56%),
+    radial-gradient(ellipse at 89% 68%, #13435188, transparent 48%), #060815;
+  position: relative;
+  isolation: isolate;
+}
+.journal::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(#c4c8ff77 0.65px, transparent 1px),
+    radial-gradient(#edeaff55 0.55px, transparent 1px);
+  background-size:
+    59px 83px,
+    113px 61px;
+  background-position:
+    10px 5px,
+    45px 49px;
+  z-index: -1;
+}
+.journalWrap {
+  width: min(1080px, 92%);
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+.journal nav,
+.levelLine,
+.accountLine,
+.sageBox header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.journal nav small {
+  letter-spacing: 0.28em;
+}
+.journal nav {
+  margin-bottom: 22px;
+}
+.journalTop,
+.journalBottom,
+.regions {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.journalBottom,
+.regions {
+  margin: 16px 0;
+  align-items: stretch;
+}
+.regions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.journal p,
+.journal span,
+.sageBox span {
+  color: #c2c7e2;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.journal h1 {
+  font-size: clamp(23px, 3vw, 32px);
+  overflow-wrap: anywhere;
+}
+.journal h2 {
+  font-size: 1.25rem;
+}
+.journal small,
+.sageBox small {
+  color: #b9baff;
+}
+.journal .who {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.journal .portrait,
+.journal .avatarIcon {
+  display: grid;
+  place-content: center;
+  flex: none;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  background: #373b63;
+  border: 2px solid #a6aaff66;
+  font-size: 42px;
+  margin: 0;
+}
+.journal .levelLine {
+  margin-top: 24px;
+}
+.journal progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff18;
+  appearance: none;
+  margin-top: 10px;
+}
+.journal progress::-webkit-progress-bar {
+  background: #ffffff0c;
+}
+.journal progress::-webkit-progress-value {
+  background: var(--tone, #aba8ff);
+  border-radius: 8px;
+}
+.journal progress::-moz-progress-bar {
+  background: var(--tone, #aba8ff);
+}
+.journal details {
+  margin-top: 18px;
+}
+.journal summary {
+  cursor: pointer;
+  color: #cecaff;
+}
+.journal input,
+.journal select,
+.sageBox input {
+  display: block;
+  margin: 6px 0 12px;
+  width: 100%;
+  background: #090d1fcc;
+  border: 1px solid #ffffff33;
+  border-radius: 10px;
+  color: white;
+  padding: 10px;
+  font: inherit;
+}
+.journal details label {
+  display: block;
+  margin-top: 12px;
+}
+.journal .journey {
+  align-self: stretch;
+  background:
+    radial-gradient(ellipse at 100% 0%, #7861da52, transparent 78%),
+    linear-gradient(140deg, #3534659c, #14192edb);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.journal .journey h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.12;
+}
+.journey strong {
+  margin-top: 12px;
+  color: #d1caff;
+}
+.region.arrays {
+  --tone: #ffc487;
+}
+.region.trees {
+  --tone: #7adca6;
+}
+.region.graphs {
+  --tone: #72deff;
+}
+.region.dp {
+  --tone: #c79fff;
+}
+.explorer .region {
+  background:
+    radial-gradient(
+      ellipse at 50% 22%,
+      color-mix(in srgb, var(--tone) 19%, transparent),
+      transparent 68%
+    ),
+    #161a3099;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.region img {
+  height: 130px;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px #0005);
+}
+.region h3 {
+  margin: 8px 0 4px;
+  font-size: 1rem;
+}
+.region p {
+  margin-bottom: 6px;
+}
+.region progress {
+  margin-top: auto;
+}
+.journalBottom h3,
+.journal section h3 {
+  margin-bottom: 14px;
+}
+.journal a {
+  display: block;
+  color: #c1e5ff;
+  text-decoration: none;
+  padding: 5px 0;
+}
+.accountLine {
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.explorer .sync {
+  inset: 74px 24px auto auto;
+  font-size: 0.82rem;
+  max-width: 85vw;
+}
+.explorer .sageLaunch {
+  position: fixed;
+  left: 24px;
+  bottom: 4%;
+  z-index: 7;
+  padding: 14px 20px;
+  color: #ebe6ff;
+  border-color: #a095f985;
+  border-radius: 28px;
+  background: #292354a6;
+  box-shadow: 0 0 32px #745bd633;
+}
+.explorer .sageBox {
+  position: fixed;
+  bottom: 4%;
+  left: 24px;
+  width: min(410px, 92vw);
+  z-index: 25;
+  max-height: 85dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #11152ce6;
+  padding: 20px;
+}
+.sageBox h2 {
+  font-size: 1.2rem;
+}
+.sageBody {
+  overflow: auto;
+  min-height: 0;
+}
+.sageBox p {
+  line-height: 1.55;
+  color: #dde0f7;
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+.sageBox .suggestions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.sageBox .suggestions button {
+  font-size: 0.82rem;
+  border-radius: 18px;
+}
+.sageBox .pick {
+  width: 100%;
+  margin-top: 8px;
+  text-align: left;
+}
+.sageBox span {
+  display: block;
+  font-size: 0.78rem;
+}
+.sageBox form {
+  display: flex;
+  gap: 6px;
+}
+.sageBox input {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.87rem;
+}
+.sageBox button:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 760px) {
+  .journalTop,
+  .journalBottom {
+    grid-template-columns: 1fr;
+  }
+  .regions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .region img {
+    height: 100px;
+  }
+  .explorer .region {
+    padding: 12px;
+  }
+  .region h3 {
+    font-size: 0.9rem;
+  }
+  .journal .levelLine span {
+    font-size: 0.78rem;
+  }
+  .journal h2 {
+    font-size: 1.03rem;
+  }
+  .journal .avatarIcon,
+  .journal .portrait {
+    width: 62px;
+    height: 62px;
+    font-size: 34px;
+  }
+  .explorer .sageLaunch {
+    bottom: 14px;
+    left: 4%;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+  .explorer .sageBox {
+    bottom: 12px;
+    left: 4%;
+    max-height: 90dvh;
+  }
+  .explorer footer {
+    bottom: 70px;
+    width: 92%;
+    display: flex;
+    justify-content: center;
+  }
+  .explorer .resume {
+    padding: 10px 14px;
+    width: 100%;
+    min-width: 0;
+  }
+  .explorer .atlas {
+    max-height: calc(100dvh - 255px);
+  }
+}
+.sageBox .asked {
+  margin: 0 0 12px 32px;
+  padding: 10px 14px;
+  border-radius: 14px 14px 2px 14px;
+  background: #393862;
+}
+.sageBox .pick span + span {
+  margin-top: 5px;
+  color: #e0defb;
+}
